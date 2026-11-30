@@ -4,6 +4,13 @@
 
 项目使用 Vite + TypeScript + Three.js 构建，无 React / Vue，无公网 CDN，所有模型与 19 张历史示意图均为本地程序化资源，未新增第三方依赖。序厅每次刷新或重新进入网站显示一次；Kiosk 连续闲置 5 分钟返回序厅，不自动重载页面，也不清空阅读记录。
 
+## 在线展览
+
+- 永久地址：<https://gejia8386-dotcom.github.io/SteamFactory/>
+- GitHub 仓库：<https://github.com/gejia8386-dotcom/SteamFactory>
+
+站点由 GitHub Pages 托管，使用 HTTPS 与 GitHub 全球 CDN，不需要本机开机或运行开发服务器。`main` 保存源码，`gh-pages` 保存 `npm run build` 的静态产物；更新步骤见 `docs/GitHub Pages 部署说明.md`。
+
 ## 环境要求
 
 - macOS
