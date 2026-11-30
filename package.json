@@ -1,0 +1,21 @@
+{
+  "name": "steamfactory",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "第一次工业革命——蒸汽时代工厂（毕业设计项目）",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "vite --host 0.0.0.0 --port 5173 --strictPort",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

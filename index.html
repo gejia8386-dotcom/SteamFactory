@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060708" />
+    <link rel="icon" href="data:," />
+    <title>蒸汽时代工厂 · Steam Factory</title>
+  </head>
+  <body>
+    <svg class="sf-icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="sf-icon-move" viewBox="0 0 24 24">
+        <path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" />
+      </symbol>
+      <symbol id="sf-icon-look" viewBox="0 0 24 24">
+        <path d="M2.8 12s3.4-5.6 9.2-5.6S21.2 12 21.2 12s-3.4 5.6-9.2 5.6S2.8 12 2.8 12Z" />
+        <circle cx="12" cy="12" r="2.5" />
+      </symbol>
+      <symbol id="sf-icon-interact" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7.2" />
+        <path d="M12 8.2v4.3l2.8 1.7M8 3.6 5.4 6.1M16 3.6l2.6 2.5" />
+      </symbol>
+      <symbol id="sf-icon-jump" viewBox="0 0 24 24">
+        <path d="M12 19V5M12 5 7.5 9.5M12 5l4.5 4.5M4 20h16" />
+      </symbol>
+      <symbol id="sf-icon-crouch" viewBox="0 0 24 24">
+        <path d="M12 4v10M12 14l-4-4M12 14l4-4M5 20h14" />
+      </symbol>
+      <symbol id="sf-icon-sprint" viewBox="0 0 24 24">
+        <path d="m4 6 5 6-5 6M11 6l5 6-5 6M18 6l3 6-3 6" />
+      </symbol>
+      <symbol id="sf-icon-history" viewBox="0 0 24 24">
+        <path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v12.5H7.5A2.5 2.5 0 0 1 5 17V4.5Z" />
+        <path d="M5 17a2.5 2.5 0 0 1 2.5-2.5H18M8.5 7.5h6M8.5 10.5h4" />
+      </symbol>
+      <symbol id="sf-icon-tour" viewBox="0 0 24 24">
+        <path d="m3.5 6.5 5-2 7 2 5-2v13l-5 2-7-2-5 2v-13Z" />
+        <path d="M8.5 4.5v13M15.5 6.5v13" />
+      </symbol>
+      <symbol id="sf-icon-fullscreen" viewBox="0 0 24 24">
+        <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+      </symbol>
+      <symbol id="sf-icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="sf-icon-reset" viewBox="0 0 24 24">
+        <path d="M4.5 9A8 8 0 1 1 4 14M4.5 4.5V9H9" />
+      </symbol>
+      <symbol id="sf-icon-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.4" />
+        <path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.6c0 1.7-2.5 1.9-2.5 3.5M12 17.2v.1" />
+      </symbol>
+      <symbol id="sf-icon-arrow" viewBox="0 0 24 24">
+        <path d="m9 5 7 7-7 7" />
+      </symbol>
+    </svg>
+
+    <div id="app" aria-label="蒸汽时代工厂 3D 场景"></div>
+
+    <div class="hud">
+      <header class="hud__brand">
+        <p class="hud__eyebrow">SteamFactory · Scene 1870</p>
+        <h1 class="hud__title">蒸汽时代工厂</h1>
+        <p class="hud__subtitle">Steam Factory · Victorian Works</p>
+      </header>
+
+      <nav class="experience-menu" id="experience-menu" aria-label="体验菜单">
+        <button class="sf-button sf-button--quiet" id="experience-tour" type="button">
+          <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-tour"></use></svg>
+          导览 <span class="experience-menu__count" id="experience-tour-count">0/5</span>
+        </button>
+        <div class="experience-menu__help">
+          <button class="sf-button sf-button--quiet" id="experience-help" type="button" aria-expanded="false" aria-controls="quick-help">
+            <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-help"></use></svg>
+            操作
+          </button>
+          <div class="quick-help" id="quick-help" hidden></div>
+        </div>
+        <button class="sf-button sf-button--quiet" id="experience-end" type="button">
+          结束参观
+        </button>
+        <button class="sf-button sf-button--quiet is-kiosk-only" id="experience-fullscreen" type="button">
+          <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-fullscreen"></use></svg>
+          全屏
+        </button>
+      </nav>
+
+      <footer class="hud__hint">
+        <span>WASD 移动</span>
+        <span class="hud__divider" aria-hidden="true"></span>
+        <span>E 交互</span>
+        <span class="hud__divider" aria-hidden="true"></span>
+        <span>H 历史</span>
+        <span class="hud__divider" aria-hidden="true"></span>
+        <span>Esc 鼠标</span>
+      </footer>
+    </div>
+
+    <button
+      class="history-entry"
+      id="history-entry"
+      type="button"
+      aria-label="打开工业革命历史展陈"
+      aria-controls="history-drawer"
+    >
+      <span class="history-entry__rail" aria-hidden="true">ARCHIVE</span>
+      <span class="history-entry__key" aria-hidden="true">H</span>
+      <span class="history-entry__title">历史展陈</span>
+      <span class="history-entry__meta">1760–1870</span>
+    </button>
+
+    <aside class="history-drawer" id="history-drawer" aria-hidden="true">
+      <div
+        class="history-drawer__frame"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="history-title"
+      >
+        <div class="history-drawer__rail" aria-hidden="true">
+          <span>STEAM FACTORY</span>
+          <span>PUBLIC ARCHIVE</span>
+        </div>
+
+        <header class="history-drawer__header">
+          <div class="history-drawer__header-meta">
+            <p class="history-drawer__eyebrow">INDUSTRIAL REVOLUTION · 1760–1870</p>
+            <button
+              class="history-drawer__close"
+              id="history-close"
+              type="button"
+              aria-label="关闭历史展陈"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <h2 class="history-drawer__title" id="history-title">工业革命历史展陈</h2>
+          <p class="history-drawer__subtitle">The First Industrial Revolution: The Steam Age</p>
+          <div class="history-progress" aria-label="阅读进度">
+            <span id="history-progress-read">已读 0 / 14</span>
+            <span id="history-progress-timeline">时间轴 0 / 16</span>
+            <span id="history-progress-process">流程 0 / 7</span>
+          </div>
+        </header>
+
+        <nav class="history-tabs" role="tablist" aria-label="历史展陈栏目">
+          <button class="history-tab history-tab--active" type="button" role="tab" aria-selected="true" data-history-tab="overview">
+            <span>序厅</span><small>00</small>
+          </button>
+          <button class="history-tab" type="button" role="tab" aria-selected="false" data-history-tab="timeline">
+            <span>时间轴</span><small>01</small>
+          </button>
+          <button class="history-tab" type="button" role="tab" aria-selected="false" data-history-tab="catalog">
+            <span>图鉴</span><small>02</small>
+          </button>
+          <button class="history-tab" type="button" role="tab" aria-selected="false" data-history-tab="society">
+            <span>社会</span><small>03</small>
+          </button>
+          <button class="history-tab" type="button" role="tab" aria-selected="false" data-history-tab="process">
+            <span>流程</span><small>04</small>
+          </button>
+        </nav>
+
+        <main class="history-body" id="history-body"></main>
+
+        <footer class="history-drawer__footer">
+          <p class="history-drawer__status" id="history-status"></p>
+          <div class="history-drawer__footer-actions">
+            <button class="history-drawer__reset" id="history-reset" type="button">重置记录</button>
+            <button class="history-drawer__footer-close" id="history-footer-close" type="button">
+              关闭 <span>Esc</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </aside>
+
+    <div class="history-lightbox" id="history-lightbox" aria-hidden="true">
+      <div class="history-lightbox__backdrop" id="history-lightbox-backdrop"></div>
+      <div class="history-lightbox__frame" role="dialog" aria-modal="true" aria-labelledby="history-lightbox-caption">
+        <button class="history-lightbox__close" id="history-lightbox-close" type="button" aria-label="关闭图片">
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="history-lightbox__stage">
+          <img id="history-lightbox-image" alt="" />
+        </div>
+        <footer class="history-lightbox__footer">
+          <p class="history-lightbox__caption" id="history-lightbox-caption"></p>
+          <p class="history-lightbox__credit" id="history-lightbox-credit"></p>
+          <button class="history-lightbox__zoom" id="history-lightbox-zoom" type="button">放大 / 还原</button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="interaction-prompt" id="interaction-prompt" aria-hidden="true" aria-live="polite">
+      <span class="interaction-prompt__key" aria-hidden="true">E</span>
+      <span class="interaction-prompt__label" id="interaction-prompt-label"></span>
+    </div>
+
+    <aside class="device-panel" id="device-panel" aria-hidden="true">
+      <div
+        class="device-panel__frame"
+        id="device-panel-frame"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="device-panel-name"
+      >
+        <div class="device-panel__rail" aria-hidden="true">
+          <span>STEAM FACTORY</span>
+          <span>DEVICE DOSSIER</span>
+        </div>
+
+        <header class="device-panel__header">
+          <div class="device-panel__header-meta">
+            <p class="device-panel__eyebrow">
+              DEVICE DOSSIER <span id="device-panel-no">01</span>
+            </p>
+            <p class="device-panel__caption" id="device-panel-caption">设备 / INTERACTION</p>
+          </div>
+          <button
+            class="device-panel__close"
+            id="device-panel-close"
+            type="button"
+            aria-label="关闭设备面板"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+          <h2 class="device-panel__name" id="device-panel-name">设备名称</h2>
+          <p class="device-panel__type" id="device-panel-type">设备类型</p>
+          <span class="device-panel__status" id="device-panel-status" data-tone="stopped">
+            <i class="device-panel__status-dot" aria-hidden="true"></i>
+            <span id="device-panel-status-text">已停机</span>
+          </span>
+        </header>
+
+        <div class="device-panel__body">
+          <section class="device-panel__section">
+            <h3>历史背景</h3>
+            <p id="device-panel-history"></p>
+            <div class="device-panel__related" id="device-panel-related" hidden></div>
+          </section>
+
+          <section class="device-panel__section">
+            <h3>工作原理</h3>
+            <p id="device-panel-principle"></p>
+          </section>
+
+          <section class="device-panel__section device-panel__telemetry">
+            <div class="device-panel__section-head">
+              <h3>运行参数</h3>
+              <span class="device-panel__live">LIVE</span>
+            </div>
+            <div class="device-panel__metrics" id="device-panel-metrics"></div>
+            <p class="device-panel__live-note" id="device-panel-live-note"></p>
+          </section>
+        </div>
+
+        <footer class="device-panel__footer">
+          <div class="device-panel__action">
+            <button class="device-panel__primary" id="device-panel-primary" type="button">
+              操作设备
+            </button>
+            <p class="device-panel__action-hint" id="device-panel-action-hint"></p>
+          </div>
+          <button class="device-panel__footer-close" id="device-panel-footer-close" type="button">
+            关闭面板 <span>Esc</span>
+          </button>
+        </footer>
+      </div>
+    </aside>
+
+    <section class="exhibition-intro" id="exhibition-intro" aria-hidden="true" aria-labelledby="intro-title">
+      <div class="exhibition-intro__scrim" aria-hidden="true"></div>
+      <div class="exhibition-intro__frame" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+        <header class="exhibition-intro__header">
+          <p class="sf-eyebrow">SteamFactory Presents · 展览序厅</p>
+          <p class="exhibition-intro__place">1870 年代蒸汽工厂 · 展陈化切片</p>
+        </header>
+
+        <div class="exhibition-intro__body">
+          <p class="exhibition-intro__kicker">第一次工业革命 · 1760–1870</p>
+          <h1 class="exhibition-intro__title" id="intro-title"><span>第一次工业革命：</span><span>蒸汽时代</span></h1>
+          <p class="exhibition-intro__en">The First Industrial Revolution: The Steam Age</p>
+          <p class="exhibition-intro__lead">
+            这里不是某一座工厂的考古复原，而是一座约 1870 年蒸汽工厂的展陈化切片。从煤与铁的条件出发，看蒸汽如何变成运动，机器如何重组劳动，城市又如何承接代价。眼前的机器是问题入口，不是历史的结论。
+          </p>
+
+          <div class="exhibition-intro__actions">
+            <button class="sf-button sf-button--primary" id="intro-start" type="button">
+              开始导览
+              <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-arrow"></use></svg>
+            </button>
+            <button class="sf-button sf-button--quiet" id="intro-free" type="button">自由探索</button>
+            <button class="sf-button sf-button--quiet is-kiosk-only" id="intro-fullscreen" type="button">
+              <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-fullscreen"></use></svg>
+              全屏展示
+            </button>
+          </div>
+
+          <p class="exhibition-intro__meta">
+            4 台设备可查看 · 3 台可启停 / 调阀 · 14 项阅读 · 16 条时间轴 · 29 条来源
+          </p>
+          <p class="exhibition-intro__boundary">
+            场景年代 1870 · 展览年代 1760–1870 · 带式输送机为展陈辅助装置
+          </p>
+          <p class="exhibition-intro__fullscreen-note" id="intro-fullscreen-note" hidden></p>
+        </div>
+
+        <details class="intro-help" id="intro-help">
+          <summary>
+            <span>操作说明</span>
+            <span class="intro-help__summary-meta">桌面键鼠 · 触摸屏 · 大屏展示</span>
+          </summary>
+          <div class="intro-help__grid">
+            <section>
+              <h3>桌面键鼠</h3>
+              <p>点击画面锁定鼠标；<strong>WASD</strong> 移动，<strong>Shift</strong> 奔跑，<strong>Space</strong> 跳跃，<strong>C</strong> 蹲伏，<strong>R</strong> 回到出生点，<strong>E</strong> 查看设备，<strong>H</strong> 打开历史，<strong>Esc</strong> 逐层返回 / 释放鼠标。</p>
+            </section>
+            <section>
+              <h3>触摸屏</h3>
+              <p>左摇杆移动；右侧画面拖动观察；<strong>E</strong> 交互；跳跃 / 奔跑按钮；右上角“历史”打开档案；设备面板或历史抽屉打开后暂停移动。</p>
+            </section>
+            <section>
+              <h3>大屏展示</h3>
+              <p>建议全屏 1920×1080；鼠标移动观察，<strong>E</strong> / <strong>H</strong> 操作；闲置 5 分钟自动回到序厅，阅读记录不自动清空。</p>
+            </section>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="visitor-ending" id="visitor-ending" aria-hidden="true" aria-labelledby="ending-title">
+      <div class="visitor-ending__scrim" aria-hidden="true"></div>
+      <div class="visitor-ending__frame" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+        <p class="sf-eyebrow">Visit Summary · 参观回望</p>
+        <h2 class="visitor-ending__title" id="ending-title">参观到这里</h2>
+        <p class="visitor-ending__lead" id="ending-lead">你刚刚走过的，是一座 1870 年蒸汽工厂的一个切片。</p>
+
+        <dl class="visitor-ending__stats">
+          <div><dt>查看设备</dt><dd id="ending-devices">0 / 4</dd></div>
+          <div><dt>阅读展陈</dt><dd id="ending-read">0 / 14</dd></div>
+          <div><dt>时间轴</dt><dd id="ending-timeline">0 / 16</dd></div>
+          <div><dt>生产流程</dt><dd id="ending-process">0 / 7</dd></div>
+          <div><dt>本次参观</dt><dd id="ending-duration">0 分钟</dd></div>
+        </dl>
+
+        <div class="visitor-ending__actions">
+          <button class="sf-button sf-button--primary" id="ending-continue" type="button">继续参观</button>
+          <button class="sf-button sf-button--quiet" id="ending-intro" type="button">回到序厅</button>
+          <button class="sf-button sf-button--quiet" id="ending-restart" type="button">重新走一遍</button>
+          <button class="sf-button sf-button--quiet sf-button--danger is-kiosk-only" id="ending-next" type="button">
+            下一位观众 · 清空记录
+          </button>
+        </div>
+        <p class="visitor-ending__note" id="ending-note">14 / 16 / 7 阅读记录会保留，除非明确选择“下一位观众”。</p>
+      </div>
+    </section>
+
+    <aside class="tour-panel" id="tour-panel" aria-hidden="true">
+      <div class="tour-panel__frame">
+        <header class="tour-panel__header">
+          <div>
+            <p class="sf-eyebrow">Visitor Route · 参观路线</p>
+            <h2 class="tour-panel__title">五站导览</h2>
+            <p class="tour-panel__progress" id="tour-progress">0 / 5 已记录</p>
+          </div>
+          <button class="tour-panel__collapse sf-button sf-button--icon" id="tour-collapse" type="button" aria-label="收起导览">
+            <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-close"></use></svg>
+          </button>
+        </header>
+
+        <div class="tour-panel__current" aria-live="polite">
+          <span class="tour-panel__current-no" id="tour-current-no">01</span>
+          <div>
+            <strong id="tour-current-title">先看这座工厂</strong>
+            <p id="tour-current-action">在出生点附近观察，向前移动几步。</p>
+          </div>
+        </div>
+
+        <ol class="tour-steps" id="tour-steps"></ol>
+
+        <details class="tour-map" id="tour-map-details">
+          <summary>场地区域图 <span>5 个区域 · 4 台设备</span></summary>
+          <div class="tour-map__canvas" id="tour-map"></div>
+          <p class="tour-map__legend">煤 · 蒸汽 · 运动 · 档案 · 设备点位取自现有场景坐标</p>
+        </details>
+
+        <footer class="tour-panel__footer">
+          <button class="sf-button sf-button--quiet" id="tour-skip" type="button">跳过导览</button>
+          <button class="sf-button sf-button--quiet" id="tour-end" type="button">结束参观</button>
+        </footer>
+      </div>
+    </aside>
+
+    <div class="touch-controls" id="touch-controls" aria-hidden="true">
+      <div class="touch-stick" id="touch-stick" aria-label="虚拟移动摇杆">
+        <span class="touch-stick__ring" aria-hidden="true"></span>
+        <span class="touch-stick__knob" id="touch-stick-knob" aria-hidden="true"></span>
+      </div>
+
+      <div class="touch-actions">
+        <button class="touch-button" id="touch-sprint" type="button" aria-label="按住奔跑">
+          <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-sprint"></use></svg>
+          <span>跑</span>
+        </button>
+        <button class="touch-button" id="touch-jump" type="button" aria-label="跳跃">
+          <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-jump"></use></svg>
+          <span>跳</span>
+        </button>
+        <button class="touch-button" id="touch-crouch" type="button" aria-label="蹲伏">
+          <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-crouch"></use></svg>
+          <span>蹲</span>
+        </button>
+        <button class="touch-button touch-button--interact" id="touch-interact" type="button" disabled>
+          <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-interact"></use></svg>
+          <span id="touch-interact-label">靠近设备</span>
+        </button>
+      </div>
+
+      <div class="touch-topbar">
+        <button class="touch-history" id="touch-tour" type="button">
+          <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-tour"></use></svg>
+          导览
+        </button>
+        <button class="touch-history" id="touch-history" type="button">
+          <svg class="sf-icon" aria-hidden="true"><use href="#sf-icon-history"></use></svg>
+          历史
+        </button>
+      </div>
+    </div>
+
+    <div class="sf-toast" id="sf-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+    <div class="lock-overlay" id="lock-overlay" aria-live="polite">
+      <div class="lock-overlay__panel">
+        <p class="lock-overlay__eyebrow">Third-person control</p>
+        <p class="lock-overlay__title" id="lock-overlay-title">点击画面锁定鼠标</p>
+        <p class="lock-overlay__meta" id="lock-overlay-meta">
+          移动鼠标观察 · Esc 释放鼠标
+        </p>
+      </div>
+    </div>
+
+    <div class="crosshair" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
