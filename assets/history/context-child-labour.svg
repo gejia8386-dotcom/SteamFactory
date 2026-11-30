@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+  <pattern id="paper" width="9" height="9" patternUnits="userSpaceOnUse">
+    <rect width="9" height="9" fill="#e6d7bb"/>
+    <path d="M0 8.5H9" stroke="#8f6f4c" stroke-width="0.35" opacity="0.18"/>
+  </pattern>
+  <linearGradient id="vignette" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff8e5" stop-opacity="0.16"/>
+    <stop offset="1" stop-color="#4e2d18" stop-opacity="0.12"/>
+  </linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#paper)"/>
+<rect width="1600" height="1000" fill="url(#vignette)"/>
+<rect x="28" y="28" width="1544" height="944" fill="none" stroke="#9c5c37" stroke-width="3"/>
+<rect x="40" y="40" width="1520" height="920" fill="none" stroke="#9c5c37" stroke-width="1" opacity="0.55"/>
+<line x1="66" y1="138" x2="1534" y2="138" stroke="#9c5c37" stroke-width="1.5" opacity="1"/>
+<line x1="66" y1="922" x2="1534" y2="922" stroke="#9c5c37" stroke-width="1.5" opacity="1"/>
+<text x="68" y="94" font-family="Songti SC, STSong, serif" font-size="42" font-weight="500" fill="#2a2119" text-anchor="start">工人劳动 / WORK AND CHILDHOOD</text>
+<text x="70" y="126" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#6c4b32" text-anchor="start">工厂童工与工作环境语境图 · 不美化、不猎奇</text>
+<text x="1532" y="84" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="500" fill="#9c5c37" text-anchor="end">CONTEXT 02</text>
+<text x="68" y="946" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="400" fill="#6c4b32" text-anchor="start">STEAMFACTORY · HISTORY PLATE</text>
+<text x="1532" y="946" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="400" fill="#6c4b32" text-anchor="end">1760–1870</text>
+
+<rect x="80" y="200" width="900" height="650" fill="#d8c49f" stroke="#9c5c37" stroke-width="2" rx="0" opacity="1"/>
+<rect x="120" y="260" width="820" height="520" fill="none" stroke="#2a2119" stroke-width="3" rx="0" opacity="1"/>
+<rect x="190" y="360" width="82" height="270" fill="none" stroke="#2a2119" stroke-width="3" rx="0" opacity="1"/><line x1="200" y1="380" x2="200" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><line x1="262" y1="380" x2="262" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><circle cx="230" cy="410" r="22" fill="none" stroke="#9c5c37" stroke-width="2" opacity="1"/><line x1="230" y1="432" x2="230" y2="500" stroke="#2a2119" stroke-width="3" opacity="1"/><line x1="230" y1="500" x2="260" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/><line x1="230" y1="500" x2="200" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/><rect x="335" y="360" width="82" height="270" fill="none" stroke="#2a2119" stroke-width="3" rx="0" opacity="1"/><line x1="345" y1="380" x2="345" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><line x1="407" y1="380" x2="407" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><circle cx="375" cy="410" r="22" fill="none" stroke="#9c5c37" stroke-width="2" opacity="1"/><line x1="375" y1="432" x2="375" y2="500" stroke="#2a2119" stroke-width="3" opacity="1"/><line x1="375" y1="500" x2="405" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/><line x1="375" y1="500" x2="345" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/><rect x="480" y="360" width="82" height="270" fill="none" stroke="#2a2119" stroke-width="3" rx="0" opacity="1"/><line x1="490" y1="380" x2="490" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><line x1="552" y1="380" x2="552" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><circle cx="520" cy="410" r="22" fill="none" stroke="#9c5c37" stroke-width="2" opacity="1"/><line x1="520" y1="432" x2="520" y2="500" stroke="#2a2119" stroke-width="3" opacity="1"/><line x1="520" y1="500" x2="550" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/><line x1="520" y1="500" x2="490" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/><rect x="625" y="360" width="82" height="270" fill="none" stroke="#2a2119" stroke-width="3" rx="0" opacity="1"/><line x1="635" y1="380" x2="635" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><line x1="697" y1="380" x2="697" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><circle cx="665" cy="410" r="22" fill="none" stroke="#9c5c37" stroke-width="2" opacity="1"/><line x1="665" y1="432" x2="665" y2="500" stroke="#2a2119" stroke-width="3" opacity="1"/><line x1="665" y1="500" x2="695" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/><line x1="665" y1="500" x2="635" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/><rect x="770" y="360" width="82" height="270" fill="none" stroke="#2a2119" stroke-width="3" rx="0" opacity="1"/><line x1="780" y1="380" x2="780" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><line x1="842" y1="380" x2="842" y2="610" stroke="#6c4b32" stroke-width="1.5" opacity="0.6" stroke-dasharray="5 5"/><circle cx="810" cy="410" r="22" fill="none" stroke="#9c5c37" stroke-width="2" opacity="1"/><line x1="810" y1="432" x2="810" y2="500" stroke="#2a2119" stroke-width="3" opacity="1"/><line x1="810" y1="500" x2="840" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/><line x1="810" y1="500" x2="780" y2="560" stroke="#2a2119" stroke-width="2" opacity="1"/>
+<text x="150" y="300" font-family="Songti SC, STSong, serif" font-size="21" font-weight="500" fill="#2a2119" text-anchor="start">儿童在机器间穿行，接断线、清理飞花。</text>
+<text x="150" y="730" font-family="Songti SC, STSong, serif" font-size="19" font-weight="500" fill="#8b3a2f" text-anchor="start">长工时、噪音、粉尘、高温与机械伤害</text>
+<rect x="1010" y="210" width="430" height="540" fill="none" stroke="#6c4b32" stroke-width="1.5" rx="0" opacity="1"/>
+<text x="1035" y="260" font-family="Songti SC, STSong, serif" font-size="24" font-weight="500" fill="#2a2119" text-anchor="start">劳动不是抽象数字</text>
+<text x="1035" y="315" font-family="Songti SC, STSong, serif" font-size="21" font-weight="500" fill="#9c5c37" text-anchor="start">1833 工厂法</text>
+<line x1="1035" y1="338" x2="1405" y2="338" stroke="#9c5c37" stroke-width="1.5" opacity="1"/>
+<text x="1035" y="382" font-family="Songti SC, STSong, serif" font-size="21" font-weight="400" fill="#2a2119" text-anchor="start">1842 矿法</text>
+<line x1="1035" y1="404" x2="1405" y2="404" stroke="#9c5c37" stroke-width="1.5" opacity="1"/>
+<text x="1035" y="448" font-family="Songti SC, STSong, serif" font-size="21" font-weight="400" fill="#2a2119" text-anchor="start">1847 十小时法</text>
+<text x="1035" y="520" font-family="Songti SC, STSong, serif" font-size="19" font-weight="400" fill="#6c4b32" text-anchor="start">立法逐步限制，不等于立即改善。</text>
+<text x="1035" y="560" font-family="Songti SC, STSong, serif" font-size="18" font-weight="400" fill="#6c4b32" text-anchor="start">执法、地方差异与工人抗争同样重要。</text>
+<text x="1035" y="630" font-family="Songti SC, STSong, serif" font-size="18" font-weight="500" fill="#8b3a2f" text-anchor="start">不把儿童画成无名受害者。</text>
+
+</svg>
